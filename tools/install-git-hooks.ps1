@@ -5,12 +5,12 @@ $hooks = Join-Path $repo '.git\hooks'
 $hook = Join-Path $hooks 'post-commit'
 
 if (-not (Test-Path $hooks)) {
-    throw "找不到 Git hooks 目录：$hooks"
+    throw "Git hooks directory not found: $hooks"
 }
 
 $content = @'
 #!/bin/sh
-# 提交后自动推送到 GitHub；推送失败不阻断本地提交。
+# Auto-push after commit; a failed push does not block the local commit.
 branch="$(git symbolic-ref --short HEAD 2>/dev/null)" || exit 0
 if [ "$branch" = "main" ]; then
   git push origin main || echo "[auto-push] push failed, run: git push origin main"
@@ -23,4 +23,4 @@ fi
     (New-Object Text.UTF8Encoding($false))
 )
 
-Write-Host "已安装 post-commit 自动推送钩子：$hook"
+Write-Host "Installed post-commit hook: $hook"
