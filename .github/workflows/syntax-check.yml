@@ -1,0 +1,19 @@
+name: syntax-check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Compile Python sources
+        run: python -m py_compile engine.py retouch.py web_server.py local_matting.py 可视化.py _dragdrop.py
